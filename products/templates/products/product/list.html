@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}PetZone{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-4 flex">
+    
+
+    <main class="w-3/4 p-4 mb-1">
+        {% if category %}
+            <h2 class="font-mono font-bold mb-4 text-Apricot text-4xl text-center">{{ category.name }}</h2>
+            {% if subcategories %}
+                <div>
+                    
+                    <div class="text-Purple font-mono flex w-full justify-evenly">
+                        {% for subcategory in subcategories %}
+                            <a href="{% url 'products:product_list_by_category' subcategory.slug %}" class="text-Blueberry text-3xl font-bold py-2 px-4">
+                                {{ subcategory.name }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% else %}
+            <h2 class="text-Apricot font-bold font-mono mb-4 text-center text-4xl">All Products</h2>
+        {% endif %}
+
+        <div class="grid grid-cols-4 gap-10">
+            {% for product in products %}
+                <a href="{% url 'products:product_detail' product.id product.slug %}">
+                    <div class="p-4">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="h-64 w-full object-center">
+                        {% else %}
+                            <p>The image is not available</p>
+                        {% endif %}
+
+                        <h3 class=" text-Blueberry font-mono font-semibold text-lg">{{ product.name }}</h3>
+                        <p class="text-Slate-950 font-mono text-lg">${{ product.price }}</p>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+
+
+
+
+

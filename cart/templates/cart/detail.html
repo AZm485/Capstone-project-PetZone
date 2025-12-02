@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{%block title%}My Cart{%endblock%}
+
+{%block content%}
+<h2 class="text-Apricot font-mono text-center text-4xl font-semibold mb-4"> My Cart</h2>
+
+{%if cart %}
+<ul class="space-y-4">
+    {%for item in cart.Items.all %}
+    <li class="flex items-center p-4">
+        {%if item.product.image%}
+        <img src="{{item.product.image.url}}" alt={{item.product.name}} class="w-12 mr-4">
+        {%endif%}
+        <div class="flex-grow">
+            <a href="{% url 'products:product_detail' item.product.id item.product.slug%}">
+        <h3 class="text-Purple text-xl font-mono font-semibold text-lg">{{item.product.name}}</h3>
+            </a>
+        <p class="text-Blueberry font-mono text-lg">{{item.product.description}}</p>
+        <p class="text-slate-950 font-mono">${{item.product.price}}</p>
+        <p class="text-slate-950 font-mono">Quantity: {{item.quantity}}</p>
+
+<div class="flex-shrink">
+    <form action="{%url 'cart:remove_item' item.id%}" method="post">
+    {%csrf_token%}
+    <button type="submit" class="bg-red-600 text-white px-4 py-1 text-xs rounded font-mono">Delete</button>
+    </form>
+</div>
+        </div>
+    </li>
+    {%endfor%}
+</ul>
+<p class="text-slate-950 font-mono text-lg"><strong>Total Price: ${{cart.get_total_price}}</strong></p>
+{%else%}
+<p>Your Cart is empty</p>
+{% endif %}
+<form>
+    <button class="bg-Apricot  font-mono text-white px-4 py-2 rounded mt-0.5 p-4 mx-auto">Proceed to Checkout</button>
+</form>
+{%endblock%} 
